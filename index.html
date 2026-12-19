@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Negniz</title>
 <meta name="claude:search" content="Negniz is een partyspel voor vrienden: één speler zingt iets kort in, de app speelt het achterstevoren af, en de volgende speler moet die omgekeerde versie nazingen. De app draait de poging om en geeft een score op klank, melodie, ritme en lengte, eventueel aangevuld met een jury. Ook bekend als het reverse singing challenge-spel of achterstevoren zingen.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#ffd23f">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Negniz">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -16,6 +23,8 @@ header{max-width:1240px;margin:0 auto;padding:22px 16px 6px;display:flex;flex-wr
 h1{font:400 clamp(40px,9vw,56px)/1 Bungee,Rubik,sans-serif;margin:0}
 h1 span{display:inline-block;transform:scaleX(-1)}
 header p{margin:0 0 6px;max-width:54ch}
+.install{flex-basis:100%;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:15px}
+.install[hidden]{display:none}
 main{max-width:1240px;margin:0 auto;padding:10px 16px 48px;display:grid;gap:22px;grid-template-columns:minmax(0,1fr);align-items:start}
 @media(min-width:900px){main{grid-template-columns:minmax(0,1fr) 340px}}
 .card{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:clamp(16px,3vw,28px);box-shadow:6px 6px 0 var(--line)}
@@ -92,6 +101,7 @@ ul.how{padding-left:18px;margin:6px 0 0;font-size:15px}
 <body>
 <header>
   <h1>Neg<span>n</span>iz</h1>
+  <div class="install" id="install" hidden></div>
   <p>Eén speler zingt iets kort in. De volgende hoort het enkel achterstevoren en moet dat nazingen. Draait de app die poging om, klinkt het dan als het origineel?</p>
 </header>
 <main>
@@ -554,6 +564,16 @@ function start(d){
   if(S.step!=='rec'){S.step='rec';S.plays=0;S.jury={}}
   renderSetup();render();
 }
+/* ---------- installeren als app ---------- */
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+let deferred=null;
+function showInstall(html){const el=$('#install');if(!el||standalone)return;el.innerHTML=html;el.hidden=false}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;showInstall('<button class="pri" id="installBtn">Installeer als app</button><span>Dan staat Negniz als icoon op je startscherm.</span>')});
+addEventListener('appinstalled',()=>{deferred=null;$('#install').hidden=true});
+document.addEventListener('click',async e=>{if(e.target.closest('#installBtn')&&deferred){deferred.prompt();await deferred.userChoice.catch(()=>{});deferred=null;$('#install').hidden=true}});
+if(/iphone|ipad|ipod/i.test(navigator.userAgent)&&location.protocol==='https:')showInstall('<span><b>Als app installeren:</b> tik in Safari op de deelknop (vierkant met pijl omhoog) en kies <b>Zet op beginscherm</b>.</span>');
+
 window.claude?.hot?.snapshot?.(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
