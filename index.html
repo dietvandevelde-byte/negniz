@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Negniz</title>
-<meta name="claude:search" content="Negniz is een partyspel voor vrienden: één speler zingt iets kort in, de app speelt het achterstevoren af, en de volgende speler moet die omgekeerde versie nazingen. De app draait de poging om en geeft een score op klank, melodie, ritme en lengte, eventueel aangevuld met een jury. Ook bekend als het reverse singing challenge-spel of achterstevoren zingen.">
+<meta name="claude:search" content="Negniz is een partyspel voor vrienden en familie: één speler zingt iets kort in, de app speelt het achterstevoren af, en de volgende speler moet die omgekeerde versie nazingen. De app draait de poging om en geeft een score, eventueel aangevuld met een jury. Grote knoppen en één duidelijke stap per scherm. Ook bekend als het reverse singing challenge-spel of achterstevoren zingen.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#ffd23f">
 <link rel="icon" href="icon-192.png" type="image/png">
@@ -15,115 +15,120 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffd23f,#16130b);--ink:light-dark(#17130a,#fff1c2);--card:light-dark(#fffaf0,#231e12);--line:light-dark(#17130a,#5a4f30);--acc:light-dark(#2340ff,#ffd23f);--accInk:light-dark(#fff,#17130a);--rec:#ff3b30;--mute:light-dark(#5b5236,#bdb08a);--wave:light-dark(#17130a,#fff1c2);--wave2:light-dark(#2340ff,#ffd23f)}
+:root{color-scheme:light dark;--bg:light-dark(#ffd23f,#16130b);--ink:light-dark(#17130a,#fff1c2);--card:light-dark(#fffaf0,#231e12);--line:light-dark(#17130a,#5a4f30);--acc:light-dark(#2340ff,#ffd23f);--accInk:light-dark(#fff,#17130a);--rec:#e8251a;--mute:light-dark(#4a4228,#c9bc94);--soft:light-dark(#f3ead2,#2e2817);--wave:light-dark(#17130a,#fff1c2);--wave2:light-dark(#2340ff,#ffd23f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
-header{max-width:1240px;margin:0 auto;padding:22px 16px 6px;display:flex;flex-wrap:wrap;align-items:end;gap:6px 22px}
-h1{font:400 clamp(40px,9vw,56px)/1 Bungee,Rubik,sans-serif;margin:0}
-h1 span{display:inline-block;transform:scaleX(-1)}
-header p{margin:0 0 6px;max-width:54ch}
-.install{flex-basis:100%;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:15px}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:640px;margin:0 auto;padding:0 14px}
+header{display:flex;align-items:center;gap:12px;padding:14px 0 10px}
+.logo{font:400 32px/1 Bungee,Rubik,sans-serif;margin:0;flex:1}
+.logo span{display:inline-block;transform:scaleX(-1)}
+.install{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:16px;margin:0 0 12px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 14px}
 .install[hidden]{display:none}
-main{max-width:1240px;margin:0 auto;padding:10px 16px 48px;display:grid;gap:22px;grid-template-columns:minmax(0,1fr);align-items:start}
-@media(min-width:900px){main{grid-template-columns:minmax(0,1fr) 340px}}
-.card{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:clamp(16px,3vw,28px);box-shadow:6px 6px 0 var(--line)}
-aside{display:grid;gap:22px}
-aside .card{padding:18px}
-h2{font:400 clamp(26px,4.6vw,36px)/1.08 Bungee,Rubik,sans-serif;margin:4px 0 8px}
-h3{font:700 19px/1.2 Rubik,sans-serif;margin:0 0 10px}
-p{margin:0 0 12px}
-ol.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:6px 0 18px;padding:0}
-.steps li{list-style:none;padding:5px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:999px;border:2px solid var(--line);font-size:13px;text-align:center;font-weight:500}
-.steps li.on{background:var(--ink);color:var(--card)}
-.steps li.done{opacity:.5}
-.who{font-size:14px;color:var(--mute);margin:0}
-.big{display:grid;justify-items:center;gap:10px;margin:22px 0}
-.recbtn{width:136px;height:136px;border-radius:50%;border:4px solid var(--line);background:var(--rec);color:#fff;font:700 19px Rubik,sans-serif;box-shadow:5px 5px 0 var(--line);padding:0}
-.recbtn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--line)}
-.recbtn.count{font:400 52px Bungee,Rubik,sans-serif}
-.recbtn.live{animation:pulse 1s infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 16px color-mix(in srgb,var(--rec) 35%,transparent)}}
-@media(prefers-reduced-motion:reduce){.recbtn.live{animation:none}}
-button,.btn{font:500 16px Rubik,sans-serif;min-height:44px;padding:9px 18px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px;justify-content:center;text-align:center}
-button svg{width:16px;height:16px;flex:none}
-.pri{background:var(--acc);color:var(--accInk)}
-button.on{background:var(--ink);color:var(--card)}
-button:disabled{opacity:.4;cursor:not-allowed}
-:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
-canvas.wave{width:100%;height:96px;display:block;border-radius:14px;background:color-mix(in srgb,var(--ink) 7%,transparent);cursor:pointer;color:var(--wave);caret-color:var(--wave2)}
-.meter{height:10px;border-radius:9px;background:color-mix(in srgb,var(--ink) 12%,transparent);overflow:hidden;width:min(300px,100%)}
+.card{background:var(--card);border:3px solid var(--line);border-radius:24px;box-shadow:5px 5px 0 var(--line);margin-bottom:28px;overflow:clip}
+.inner{padding:20px 18px 8px}
+.holder{background:var(--ink);color:var(--card);padding:14px 18px;display:flex;align-items:center;gap:12px}
+.holder svg{width:30px;height:30px;flex:none}
+.holder small{display:block;font-size:15px;opacity:.8}
+.holder b{display:block;font-size:26px;line-height:1.15;overflow-wrap:anywhere}
+.progress{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:15px;color:var(--mute);margin-bottom:10px}
+.dots{display:flex;gap:6px}
+.dots i{width:12px;height:12px;border-radius:50%;border:2px solid var(--ink);display:block}
+.dots i.on{background:var(--ink)}
+h2{font:700 clamp(26px,6.5vw,32px)/1.15 Rubik,sans-serif;margin:0 0 8px}
+p{margin:0 0 14px}
+.lead{font-size:19px}
+.center{display:grid;justify-items:center;gap:12px;margin:22px 0 18px;text-align:center}
+.circle{width:180px;height:180px;border-radius:50%;border:4px solid var(--line);color:#fff;font:700 22px/1.2 Rubik,sans-serif;box-shadow:5px 5px 0 var(--line);padding:16px;display:grid;place-items:center;cursor:pointer}
+.circle.rec{background:var(--rec)}
+.circle.play{background:var(--acc);color:var(--accInk)}
+.circle svg{width:44px;height:44px;margin:0 auto 4px;display:block}
+.circle:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--line)}
+.circle.count{font:400 72px Bungee,Rubik,sans-serif}
+.circle.live{animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 18px color-mix(in srgb,var(--rec) 35%,transparent)}}
+@media(prefers-reduced-motion:reduce){.circle.live{animation:none}}
+.meter{height:12px;border-radius:9px;background:color-mix(in srgb,var(--ink) 12%,transparent);overflow:hidden;width:min(280px,100%)}
 .meter i{display:block;height:100%;background:var(--rec);width:0}
-.time{font-size:14px;color:var(--mute);min-height:1.5em}
-.idea{border:2px dashed var(--line);border-radius:16px;padding:12px 14px;margin-top:18px}
-.idea b{font-size:21px;display:block;margin:4px 0 8px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chips button{min-height:36px;padding:4px 12px;font-size:14px}
-.fallback{border:2px solid var(--rec);border-radius:16px;padding:14px;margin:16px 0}
+.time{font-size:17px;color:var(--mute);min-height:1.5em}
+button,.btn{font:500 19px Rubik,sans-serif;min-height:56px;padding:10px 20px;border-radius:16px;border:3px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px;text-align:center}
+button svg{width:20px;height:20px;flex:none}
+button:disabled{opacity:.4;cursor:not-allowed}
+:focus-visible{outline:4px solid var(--acc);outline-offset:3px}
+.act{position:sticky;bottom:0;background:var(--card);border-top:3px solid var(--line);padding:12px 18px calc(12px + env(safe-area-inset-bottom));display:grid;gap:10px;z-index:2}
+.pri{background:var(--acc);color:var(--accInk);width:100%;font-size:21px;font-weight:700;min-height:64px}
+.pri svg{width:24px;height:24px}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 24px}
+.link{background:none;border:0;min-height:48px;padding:6px 4px;font-size:18px;text-decoration:underline;text-underline-offset:4px;color:var(--ink)}
+.idea{background:var(--soft);border-radius:16px;padding:12px 16px;margin:4px 0 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px}
+.idea span{font-size:15px;color:var(--mute);display:block}
+.idea b{font-size:22px}
+canvas.wave{width:100%;height:84px;display:block;border-radius:14px;background:var(--soft);color:var(--wave);caret-color:var(--wave2)}
+.fallback{border:3px solid var(--rec);border-radius:16px;padding:14px;margin:16px 0}
 .fallback input{position:absolute;opacity:0;width:1px;height:1px}
-.msg{color:var(--rec);font-weight:500}
-.duo{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));margin:14px 0}
-.duo p{margin:0 0 6px;font-weight:500}
-.duo button{margin-top:8px}
-.result{display:grid;gap:8px 28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));align-items:center;border-top:3px solid var(--line);margin-top:18px;padding-top:16px}
-.score{font:400 clamp(72px,15vw,112px)/1 Bungee,Rubik,sans-serif}
-.verdict{font-size:20px;font-weight:700;margin:4px 0 0}
-.bars>div{display:grid;grid-template-columns:5.5em minmax(0,1fr) 2.6em;gap:10px;align-items:center;margin:7px 0;font-size:15px}
+.fallback .btn{width:100%;background:var(--rec);color:#fff;font-weight:700}
+.msg{color:var(--rec);font-weight:700}
+.listen{display:grid;gap:12px;margin:16px 0}
+.lrow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;background:var(--soft);border-radius:18px;padding:10px}
+.lrow button{width:64px;height:64px;min-height:0;padding:0;border-radius:50%;background:var(--acc);color:var(--accInk)}
+.lrow button svg{width:26px;height:26px}
+.lrow b{display:block;font-size:19px;line-height:1.2}
+.lrow small{display:block;font-size:15px;color:var(--mute)}
+.lrow canvas.wave{height:44px;margin-top:6px;background:transparent}
+.scorebox{text-align:center;border-top:3px solid var(--line);margin-top:8px;padding-top:14px}
+.score{font:400 clamp(84px,24vw,120px)/1 Bungee,Rubik,sans-serif}
+.verdict{font-size:23px;font-weight:700;margin:2px 0 12px}
+.bars>div{display:grid;grid-template-columns:5.6em minmax(0,1fr) 2.4em;gap:10px;align-items:center;margin:6px 0;font-size:17px;text-align:start}
 .bar{height:14px;border-radius:9px;background:color-mix(in srgb,var(--ink) 12%,transparent);overflow:hidden}
 .bar i{display:block;height:100%;background:var(--acc)}
-.bars span:last-child{text-align:end;font-weight:500}
-.jury{margin-top:16px}
-.jury>div{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:4px 0}
-.jury>div>span{min-width:7em;font-weight:500}
-.stars button{min-width:40px;min-height:44px;padding:0;border:0;background:none;font-size:28px;line-height:1;color:color-mix(in srgb,var(--ink) 25%,transparent)}
+.bars span:last-child{text-align:end;font-weight:700}
+.jury{border-top:3px solid var(--line);margin-top:14px;padding-top:14px}
+.jury h3{font-size:21px;margin:0 0 4px}
+.jury>div{margin:10px 0}
+.jury>div>span{display:block;font-weight:700}
+.stars{display:flex;gap:2px}
+.stars button{width:52px;height:52px;min-height:0;padding:0;border:0;background:none;font-size:42px;line-height:1;color:color-mix(in srgb,var(--ink) 22%,transparent)}
 .stars button.lit{color:var(--acc)}
-.pts{font-size:18px;margin:16px 0 4px}
-.board{list-style:none;margin:0;padding:0}
-.board li{display:grid;grid-template-columns:1.4em minmax(0,1fr) auto;gap:4px 8px;align-items:center;padding:6px 0}
-.board .bar{grid-column:2/4;height:8px}
-.board b{font-weight:700}
-.hist{font-size:14px;color:var(--mute);margin:10px 0 0;padding-left:18px}
-.note{font-size:13px;color:var(--mute)}
-label{display:block;font-size:14px;font-weight:500;margin:10px 0 4px}
-input[type=text],select{font:16px Rubik,sans-serif;min-height:44px;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);width:100%}
-.pl{display:flex;gap:6px;margin:6px 0}
-.pl button{padding:0;width:44px;flex:none}
-.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 10px}
-input[type=range]{width:min(300px,100%);accent-color:var(--acc);min-height:44px}
+.pts{font-size:20px;text-align:center;margin:16px 0 8px}
+details{margin:12px 0}
+summary{cursor:pointer;font-size:18px;min-height:48px;display:flex;align-items:center;gap:8px;text-decoration:underline;text-underline-offset:4px}
+details .grid{display:grid;gap:10px;padding-top:6px}
+details .grid button{justify-content:flex-start}
+label,.lab{display:block;font-size:17px;font-weight:700;margin:18px 0 8px}
+input[type=text]{font:20px Rubik,sans-serif;min-height:58px;padding:8px 14px;border-radius:14px;border:3px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+.pl{display:flex;gap:8px;margin:8px 0}
+.pl button{width:58px;padding:0;flex:none;font-size:26px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}
+.seg.w{grid-auto-flow:row;grid-template-columns:repeat(auto-fit,minmax(6.5em,1fr))}
+.seg button{padding:8px 6px;font-size:18px}
+.seg button.on{background:var(--ink);color:var(--card)}
+.hint{font-size:16px;color:var(--mute);margin-top:6px}
+.stand{list-style:none;margin:0;padding:0}
+.stand li{display:grid;grid-template-columns:1.6em minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:8px 0;font-size:19px}
+.stand li b{overflow-wrap:anywhere}
+.stand .bar{grid-column:2/4;height:10px}
 .podium{display:flex;gap:10px;align-items:end;justify-content:center;margin:20px 0}
-.podium div{flex:1 1 0;max-width:150px;text-align:center;border:3px solid var(--line);border-radius:14px 14px 0 0;background:var(--acc);color:var(--accInk);padding:10px 6px;font-weight:700}
-.podium small{display:block;font:400 26px Bungee,Rubik,sans-serif}
-details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
-ul.how{padding-left:18px;margin:6px 0 0;font-size:15px}
+.podium div{flex:1 1 0;max-width:160px;text-align:center;border:3px solid var(--line);border-radius:14px 14px 0 0;background:var(--acc);color:var(--accInk);padding:10px 6px;font-weight:700;overflow-wrap:anywhere}
+.podium small{display:block;font:400 30px Bungee,Rubik,sans-serif}
+dialog{border:3px solid var(--line);border-radius:24px;background:var(--card);color:var(--ink);padding:0;width:min(560px,calc(100% - 24px));max-height:calc(100% - 24px)}
+dialog::backdrop{background:rgb(0 0 0/.5)}
+dialog .inner{padding:18px}
+dialog h2{display:flex;justify-content:space-between;align-items:center;gap:10px}
+dialog .grid{display:grid;gap:10px;margin-top:16px}
+ul.how{padding-left:20px;margin:6px 0 0;font-size:17px}
+ul.how li{margin:6px 0}
 </style>
 </head>
 <body>
-<header>
-  <h1>Neg<span>n</span>iz</h1>
+<div class="wrap">
+  <header>
+    <h1 class="logo">Neg<span>n</span>iz</h1>
+    <button id="menuBtn" aria-haspopup="dialog"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Menu</button>
+  </header>
   <div class="install" id="install" hidden></div>
-  <p>Eén speler zingt iets kort in. De volgende hoort het enkel achterstevoren en moet dat nazingen. Draait de app die poging om, klinkt het dan als het origineel?</p>
-</header>
-<main>
-  <section class="card" id="stage" aria-live="polite"></section>
-  <aside>
-    <div class="card" id="board"></div>
-    <div class="card" id="setup"></div>
-    <div class="card">
-      <details>
-        <summary>Hoe werkt het?</summary>
-        <ul class="how">
-          <li>Beurt per beurt: de voorzinger zingt in, de volgende speler zingt na. Elke ronde zingt iedereen één keer na.</li>
-          <li>Alleen wie nazingt, verdient punten (0 tot 100 per beurt).</li>
-          <li>De computer vergelijkt jouw omgedraaide poging met het origineel op klank (klinkers en medeklinkers), melodie, ritme en lengte. Een andere stem of toonhoogte kost geen punten.</li>
-          <li>Met jury erbij geeft iedereen behalve de nazinger 1 tot 5 sterren; die tellen mee.</li>
-          <li>Tip: korte woorden met duidelijke klanken (s, k, t, f) zijn het leukst. Echt zingen maakt de melodiescore belangrijker.</li>
-          <li>De opnames blijven op dit toestel en verdwijnen als je de pagina sluit.</li>
-        </ul>
-      </details>
-    </div>
-  </aside>
-</main>
+  <main class="card" id="stage" aria-live="polite"></main>
+</div>
+<dialog id="menu"></dialog>
 
 <script>
 /*DSP-START*/
@@ -262,11 +267,19 @@ const DSP=(()=>{
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
-const ICON={play:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z" fill="currentColor"/></svg>',stop:'<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="3" width="10" height="10" fill="currentColor"/></svg>'};
+const ICON={
+  play:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z" fill="currentColor"/></svg>',
+  stop:'<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="3" width="10" height="10" fill="currentColor"/></svg>',
+  mic:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="2" width="7" height="12" rx="3.5" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>',
+  phone:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="18" r="1.4" fill="currentColor"/></svg>',
+  ear:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',
+  star:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21.2l1.4-7L2 9.4l7-.8z" fill="currentColor"/></svg>',
+  next:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 2l6 6-6 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+};
 const IDEAS={Makkelijk:['Banaan','Hallo daar','Pannenkoek','Kiekeboe','Goedemorgen','Olifant','Spinazie'],Gemiddeld:['Ik hou van frietjes','Waar is mijn fiets?','De koe zegt boe','Spaghetti met balletjes','Zeven zoute zeehonden','Mijn kat heet Kevin'],Moeilijk:['Lieve lekkere limonade','Achterstevoren is moeilijk','Drie dikke draken dansen','Scheveningen','Knikkerende kikkers kwaken','Fietsenstalling'],Liedje:['Altijd is Kortjakje ziek','Vader Jacob, slaapt gij nog','Hoofd, schouders, knie en teen','Twinkel twinkel kleine ster','Hij die zingt zijn bloempje','Lang zal ze leven']};
-const STEPS=[['rec','Inzingen'],['listen','Luisteren'],['copy','Nazingen'],['reveal','Onthullen']];
+const STEPS=['rec','listen','copy','reveal'];
 const VERDICT=[[85,'Spiegelmeester!'],[70,'Knap achterstevoren'],[55,'Herkenbaar, met wat fantasie'],[40,'Er zat iets in…'],[25,'Een kat op een synthesizer'],[0,'Was dit wel dezelfde opname?']];
-const DEF={players:['Speler 1','Speler 2','Speler 3'],rounds:2,maxDur:5,mode:'mix',listens:0,rate:1,round:1,turn:0,step:'rec',plays:0,pts:[0,0,0],best:[0,0,0],hist:[],jury:{},over:false,cat:'Gemiddeld',idea:'Ik hou van frietjes'};
+const DEF={players:['Speler 1','Speler 2','Speler 3'],rounds:2,maxDur:5,mode:'mix',listens:0,rate:1,screen:'setup',round:1,turn:0,step:'rec',plays:0,pts:[0,0,0],best:[0,0,0],hist:[],jury:{},cat:'Gemiddeld',idea:'Ik hou van frietjes'};
 let S;
 let ctx=null,srcs=[],raf=0,playing=null,rec=null,micBlocked=false,msg='',res=null,animated=false;
 const A={orig:null,rev:null,att:null,attRev:null};
@@ -274,6 +287,7 @@ const peaks=new WeakMap();
 
 const n=()=>S.players.length,singer=()=>S.turn,copier=()=>(S.turn+1)%n(),nm=i=>esc(S.players[i]||'Speler '+(i+1));
 function save(){try{localStorage.setItem('negniz',JSON.stringify(S))}catch{}}
+function render(){renderStage()}
 
 /* ---------- audio ---------- */
 function ac(){if(!ctx)ctx=new(window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume();return ctx}
@@ -345,10 +359,16 @@ async function toggleRec(target){
 }
 
 function stop(){
-  srcs.forEach(s=>{try{s.stop()}catch{}});srcs=[];cancelAnimationFrame(raf);
-  const k=playing?.key;playing=null;
-  if(k){document.querySelectorAll('[data-play]').forEach(b=>{b.classList.remove('on');b.innerHTML=b.innerHTML.replace(ICON.stop,ICON.play)})}
-  drawAll();
+  srcs.forEach(s=>{try{s.stop()}catch{}});srcs=[];cancelAnimationFrame(raf);playing=null;
+  refreshPlay();drawAll();
+}
+function refreshPlay(){
+  document.querySelectorAll('button[data-play]').forEach(b=>{
+    const on=playing?.key===b.dataset.play,l=b.dataset.l||'';
+    b.classList.toggle('on',on);
+    if(b.dataset.icon==='only'){b.innerHTML=on?ICON.stop:ICON.play;b.setAttribute('aria-label',on?'Stop':l)}
+    else b.innerHTML=(on?ICON.stop:ICON.play)+'<span>'+(on?'Stop':esc(l))+'</span>';
+  });
 }
 function clipsFor(k){return k==='both'?[A.orig,A.attRev]:[A[k]]}
 function canListen(){return !S.listens||S.plays<S.listens}
@@ -365,8 +385,8 @@ function play(k){
     node.connect(c.destination);s.start(t0);srcs.push(s);dur=Math.max(dur,b.duration/rate);
   });
   playing={key:k,t0,dur};
-  if(practice)render();
-  document.querySelectorAll(`[data-play="${k}"]`).forEach(b=>{b.classList.add('on');b.innerHTML=b.innerHTML.replace(ICON.play,ICON.stop)});
+  if(practice)renderStage();
+  refreshPlay();
   const tick=()=>{if(!playing)return;const p=(c.currentTime-t0)/dur;if(p>=1){stop();return}drawAll(p,k);raf=requestAnimationFrame(tick)};
   raf=requestAnimationFrame(tick);
 }
@@ -394,182 +414,209 @@ function drawAll(p=0,key=''){
   });
 }
 const wave=(buf,key,label)=>`<canvas class="wave" data-buf="${buf}" data-key="${key}" role="img" aria-label="${label}"></canvas>`;
-const pbtn=(k,label,cls='')=>`<button class="${cls}" data-play="${k}">${ICON.play}${label}</button>`;
+const pbtn=(k,label,cls='')=>`<button class="${cls}" data-play="${k}" data-l="${label}"></button>`;
+const linkPlay=(k,label)=>pbtn(k,label,'link');
+const holder=(sub,name,icon=ICON.phone)=>`<div class="holder">${icon}<div><small>${sub}</small><b>${name}</b></div></div>`;
+const seg=(key,opts,cls='')=>`<div class="seg ${cls}" role="group">${opts.map(([v,l])=>`<button class="${String(S[key])===String(v)?'on':''}" data-set="${key}:${v}" aria-pressed="${String(S[key])===String(v)}">${l}</button>`).join('')}</div>`;
 
 /* ---------- rendering ---------- */
 function recorder(target){
-  const has=!!A[target];
   if(micBlocked)return`<div class="fallback">
-    <p><b>De microfoon is hier niet beschikbaar.</b> Dat gebeurt bijvoorbeeld in de voorbeeldweergave van Claude. Neem op met de recorder van je gsm en kies daarna het bestand. Of open de app als eigen webpagina, dan werkt opnemen rechtstreeks.</p>
-    <div class="row"><label class="btn pri" style="margin:0">${has?'Andere opname kiezen':'Opname kiezen of opnemen'}<input type="file" accept="audio/*" capture data-file="${target}"></label>
-    <button data-retry>Microfoon opnieuw proberen</button></div></div>`;
+    <p><b>De microfoon werkt hier niet.</b> Neem op met de recorder van je gsm en kies daarna het bestand.</p>
+    <label class="btn" style="margin:0">Opname kiezen<input type="file" accept="audio/*" capture data-file="${target}"></label>
+    <div class="links"><button class="link" data-retry>Microfoon opnieuw proberen</button></div></div>`;
   const live=rec&&rec.target===target;
-  return`<div class="big">
-    <button id="recbtn" class="recbtn ${live&&rec.phase==='rec'?'live':''}" data-rec="${target}">${live?(rec.phase==='rec'?'Stop':'…'):(has?'Opnieuw':'Opnemen')}</button>
+  const label=live?(rec.phase==='rec'?ICON.stop+'Tik om te stoppen':'…'):ICON.mic+'Tik om op te nemen';
+  return`<div class="center">
+    <button id="recbtn" class="circle rec ${live&&rec.phase==='rec'?'live':''}" data-rec="${target}"><span>${label}</span></button>
     <div class="meter" id="meter"><i></i></div>
-    <div class="time" id="rectime">${live?'':has?'Niet tevreden? Neem gewoon opnieuw op.':'Tik, wacht op 3-2-1 en zing. Maximaal '+S.maxDur+' seconden.'}</div>
+    <div class="time" id="rectime">${live?'Even wachten op 3, 2, 1…':'Na 3, 2, 1 begint de opname. Maximaal '+S.maxDur+' seconden.'}</div>
   </div>`;
 }
-function stepsBar(){
-  const i=STEPS.findIndex(s=>s[0]===S.step);
-  return`<ol class="steps">${STEPS.map((s,j)=>`<li class="${j===i?'on':j<i?'done':''}">${s[1]}</li>`).join('')}</ol>`;
+function progress(){
+  const i=STEPS.indexOf(S.step);
+  return`<div class="progress"><span>Ronde ${S.round} van ${S.rounds} · beurt ${S.turn+1} van ${n()}</span><span class="dots" role="img" aria-label="Stap ${i+1} van 4">${STEPS.map((_,j)=>`<i class="${j<=i?'on':''}"></i>`).join('')}</span></div>`;
 }
-function playsInfo(){
-  if(!S.listens)return'';
-  const left=Math.max(0,S.listens-S.plays);
-  return`<span class="note">Nog ${left} keer luisteren</span>`;
-}
-function rateCtl(){
-  return`<label for="rate">Afspeelsnelheid voorbeeld: <output id="rateOut">${Math.round(S.rate*100)}%</output></label>
-  <input type="range" id="rate" min="0.6" max="1.4" step="0.05" value="${S.rate}">
-  <p class="note">Trager is makkelijker te volgen, maar klinkt ook lager. Normaal tempo nazingen scoort het best.</p>`;
-}
+const isDone=t=>A[t]&&!(rec&&rec.target===t);
 const R={
-rec:()=>`<h2>${nm(singer())} zingt in</h2>
-  <p>Zing, zeg of fluit iets van hooguit ${S.maxDur} seconden. ${nm(copier())} luistert beter niet mee: die hoort het straks alleen achterstevoren.</p>
-  ${recorder('orig')}
-  ${A.orig?`${wave('orig','orig','Golfvorm van de opname')}<div class="row">${pbtn('orig','Beluister')}<button class="pri" data-go="listen">Klaar, geef door aan ${nm(copier())}</button></div>`:''}
-  <div class="idea"><div class="chips">${Object.keys(IDEAS).map(k=>`<button class="${k===S.cat?'on':''}" data-cat="${k}">${k}</button>`).join('')}</div>
-  <b>“${esc(S.idea)}”</b><button data-idea>Ander idee</button></div>`,
-listen:()=>`<h2>${nm(copier())}, luister goed</h2>
-  <p>Dit is de opname van ${nm(singer())}, achterstevoren. Zing dit straks zo precies mogelijk na: klanken, melodie en ritme tellen.</p>
-  ${wave('rev','rev','Golfvorm van de achterstevoren opname')}
-  <div class="row">${pbtn('rev','Speel achterstevoren','pri')}${playsInfo()}</div>
-  ${canListen()?'':'<p class="note">Op is op. Hopelijk zit het in je hoofd.</p>'}
-  ${rateCtl()}
-  <div class="row"><button class="pri" data-go="copy">Ik ben klaar om na te zingen</button></div>`,
-copy:()=>`<h2>${nm(copier())} zingt na</h2>
-  <p>Zing de achterstevoren versie na. De app draait jouw opname straks om: als je het goed deed, klinkt dat als het origineel.</p>
-  <div class="row">${pbtn('rev','Voorbeeld nog eens')}${playsInfo()}</div>
-  ${recorder('att')}
-  ${A.att?`${wave('att','att','Golfvorm van jouw poging')}<div class="row">${pbtn('att','Beluister jezelf')}<button class="pri" data-go="reveal">Onthul!</button></div>`:''}`,
-reveal:()=>{
+rec(){
+  const done=isDone('orig');
+  return{h:holder('De gsm is nu voor',nm(singer())),
+  body:`<h2>Zing iets kort in</h2>
+    <p class="lead">Een woord, een zinnetje of een stukje liedje. ${nm(copier())} luistert beter niet mee.</p>
+    ${done?'':`<div class="idea"><div><span>Idee om te zingen</span><b>“${esc(S.idea)}”</b></div><button class="link" data-idea>Ander idee</button></div>${recorder('orig')}`}
+    ${done?`<p class="lead"><b>Opgenomen!</b></p>${wave('orig','orig','Golfvorm van de opname')}<div class="links" style="margin-top:8px">${linkPlay('orig','Beluister')}<button class="link" data-rec="orig">Opnieuw opnemen</button></div>`:''}`,
+  act:done?`<button class="pri" data-go="listen">Geef de gsm aan ${nm(copier())}${ICON.next}</button>`:''};
+},
+listen(){
+  const left=S.listens?Math.max(0,S.listens-S.plays):null;
+  return{h:holder('De gsm is nu voor',nm(copier())),
+  body:`<h2>Luister goed</h2>
+    <p class="lead">Dit zong ${nm(singer())}, maar dan <b>achterstevoren</b>. Straks moet jij dit nazingen.</p>
+    <div class="center">${canListen()?pbtn('rev','Tik om te luisteren','circle play'):'<p class="lead"><b>Je hebt alle luisterbeurten gebruikt.</b></p>'}
+    ${left!==null&&canListen()?`<div class="time">Je mag nog ${left} keer luisteren</div>`:''}</div>
+    ${wave('rev','rev','Golfvorm van de achterstevoren opname')}`,
+  act:S.plays>0?`<button class="pri" data-go="copy">Ik ben klaar om na te zingen${ICON.next}</button>`:''};
+},
+copy(){
+  const done=isDone('att'),live=rec&&rec.target==='att';
+  return{h:holder('De gsm is nu voor',nm(copier())),
+  body:`<h2>Zing het achterstevoren na</h2>
+    <p class="lead">Doe zo goed mogelijk na wat je net hoorde. De app draait jouw opname daarna om.</p>
+    ${done?`<p class="lead"><b>Opgenomen!</b></p>${wave('att','att','Golfvorm van jouw poging')}<div class="links" style="margin-top:8px">${linkPlay('att','Beluister jezelf')}<button class="link" data-rec="att">Opnieuw opnemen</button></div>`
+      :`${recorder('att')}${!live&&canListen()?`<div class="links">${linkPlay('rev','Voorbeeld nog eens horen')}</div>`:''}`}`,
+  act:done?`<button class="pri" data-go="reveal">Toon het resultaat${ICON.next}</button>`:''};
+},
+reveal(){
   if(!res)res=DSP.score(A.orig.getChannelData(0),A.orig.sampleRate,A.attRev.getChannelData(0),A.attRev.sampleRate);
   const fin=finalScore(),last=S.turn===n()-1&&S.round>=S.rounds;
   const bar=(l,v)=>`<div><span>${l}</span><span class="bar"><i style="width:${v===null?0:Math.round(v*100)}%"></i></span><span>${v===null?'–':Math.round(v*100)}</span></div>`;
   const others=S.players.map((_,i)=>i).filter(i=>i!==copier());
-  return`<h2>Onthulling</h2>
-  <div class="duo">
-    <div><p>Origineel van ${nm(singer())}</p>${wave('orig','orig','Golfvorm origineel')}${pbtn('orig','Origineel')}</div>
-    <div><p>${nm(copier())}, omgedraaid</p>${wave('attRev','attRev','Golfvorm omgedraaide poging')}${pbtn('attRev','Omgedraaide poging')}</div>
-  </div>
-  <div class="row">${pbtn('both','Allebei tegelijk (links en rechts)')}${pbtn('att','Zoals '+nm(copier())+' het zong')}${pbtn('rev','Origineel achterstevoren')}</div>
-  <div class="result">
-    ${S.mode!=='jury'?`<div><p class="who">Computerscore</p><div class="score" id="sc">${animated?res.total:0}</div><p class="verdict">${verdict(res.total)}</p></div>
-    <div class="bars">${bar('Klank',res.klank)}${bar('Melodie',res.melodie)}${bar('Ritme',res.ritme)}${bar('Lengte',res.lengte)}
-    ${res.melodie===null?'<p class="note">Te weinig gezongen tonen voor een melodiescore; die telt nu niet mee.</p>':''}</div>`:''}
-  </div>
-  ${S.mode!=='pc'?`<div class="jury"><h3>Jury: hoe goed klonk het?</h3>${others.map(i=>`<div><span>${nm(i)}</span><span class="stars">${[1,2,3,4,5].map(s=>`<button class="${(S.jury[i]||0)>=s?'lit':''}" data-star="${i}:${s}" aria-label="${s} sterren van ${nm(i)}">★</button>`).join('')}</span></div>`).join('')}</div>`:''}
-  <p class="pts">Punten voor ${nm(copier())}: <b>${fin===null?'wacht op de jury':fin}</b></p>
-  <div class="row"><button class="pri" data-go="next" ${fin===null?'disabled':''}>${last?'Naar de uitslag':'Volgende beurt'}</button></div>`;
+  const row=(k,t,sub,buf)=>`<div class="lrow">${pbtn(k,t,'').replace('<button ','<button data-icon="only" ')}<div><b>${t}</b><small>${sub}</small>${wave(buf,k,t)}</div></div>`;
+  return{h:holder('Iedereen luistert mee','Klinkt het hetzelfde?',ICON.ear),
+  body:`<p class="lead">Speel ze na elkaar af. Hoe meer ze op elkaar lijken, hoe beter.</p>
+    <div class="listen">${row('orig','1. Het origineel','gezongen door '+nm(singer()),'orig')}${row('attRev','2. De poging, omgedraaid','gezongen door '+nm(copier()),'attRev')}</div>
+    <details><summary>Nog meer om te beluisteren</summary><div class="grid">${pbtn('both','Allebei tegelijk')}${pbtn('att','Zoals '+nm(copier())+' het echt zong')}${pbtn('rev','Het origineel achterstevoren')}</div></details>
+    ${S.mode!=='jury'?`<div class="scorebox"><div class="score" id="sc">${animated?res.total:0}</div><p class="verdict">${VERDICT.find(x=>res.total>=x[0])[1]}</p>
+      <div class="bars">${bar('Klank',res.klank)}${bar('Melodie',res.melodie)}${bar('Ritme',res.ritme)}${bar('Lengte',res.lengte)}</div></div>`:''}
+    ${S.mode!=='pc'?`<div class="jury"><h3>Jury: geef sterren</h3><p class="hint">Iedereen behalve ${nm(copier())} tikt op 1 tot 5 sterren.</p>
+      ${others.map(i=>`<div><span>${nm(i)}</span><span class="stars">${[1,2,3,4,5].map(s=>`<button class="${(S.jury[i]||0)>=s?'lit':''}" data-star="${i}:${s}" aria-label="${s} sterren van ${nm(i)}">★</button>`).join('')}</span></div>`).join('')}</div>`:''}
+    <p class="pts">Punten voor ${nm(copier())}: <b>${fin===null?'eerst sterren geven':fin}</b></p>`,
+  act:fin===null?'':`<button class="pri" data-go="next">${last?'Naar de uitslag':'Volgende beurt'}${ICON.next}</button>`};
 }};
-function verdict(v){return VERDICT.find(x=>v>=x[0])[1]}
 function finalScore(){
   const js=Object.values(S.jury).filter(Boolean),jury=js.length?Math.round(js.reduce((a,b)=>a+b,0)/js.length*20):null;
   if(S.mode==='pc')return res.total;
   if(S.mode==='jury')return jury;
   return jury===null?res.total:Math.round((res.total+jury)/2);
 }
-function endScreen(){
-  const order=S.players.map((p,i)=>i).sort((a,b)=>S.pts[b]-S.pts[a]);
-  const pod=[order[1],order[0],order[2]].filter(i=>i!==undefined);
-  const hgt={0:140,1:105,2:80};
-  return`<h2>Uitslag</h2><p>${nm(order[0])} wint met ${S.pts[order[0]]} punten.</p>
-  <div class="podium">${pod.map(i=>{const r=order.indexOf(i);return`<div style="height:${hgt[r]}px"><small>${r+1}</small>${nm(i)}<br>${S.pts[i]}</div>`}).join('')}</div>
-  <div class="row"><button class="pri" data-new>Nog een spel</button></div>`;
+function standing(){
+  const mx=Math.max(1,...S.pts),order=S.players.map((_,i)=>i).sort((a,b)=>S.pts[b]-S.pts[a]);
+  return`<ol class="stand">${order.map(i=>`<li><span>${1+S.pts.filter(v=>v>S.pts[i]).length}.</span><b>${nm(i)}</b><span>${S.pts[i]} punten</span><span class="bar"><i style="width:${S.pts[i]/mx*100}%"></i></span></li>`).join('')}</ol>`;
 }
-function render(){
-  const st=$('#stage');
-  st.innerHTML=S.over?endScreen():`<p class="who">Ronde ${S.round} van ${S.rounds} · beurt ${S.turn+1} van ${n()}</p>${stepsBar()}${R[S.step]()}${msg?`<p class="msg">${esc(msg)}</p>`:''}`;
-  renderBoard();drawAll();
-  if(S.step==='reveal'&&res&&!animated&&!S.over){
+const HOW=`<ul class="how">
+  <li>Om de beurt zingt iemand iets kort in. De volgende speler hoort het alleen achterstevoren en zingt dat na.</li>
+  <li>De app draait die poging om. Klinkt ze als het origineel, dan heb je goed gezongen.</li>
+  <li>Alleen wie nazingt, krijgt punten: 0 tot 100 per beurt. Elke ronde zingt iedereen één keer na.</li>
+  <li>De computer let op klank, melodie, ritme en lengte. Een hoge of lage stem kost geen punten.</li>
+  <li>Tip: korte woorden met duidelijke klanken (s, k, t, f) zijn het leukst.</li>
+</ul>`;
+function setupScreen(){
+  return{h:holder('Welkom bij Negniz','Nieuw spel',ICON.star),
+  body:`<h2>Wie speelt er mee?</h2>
+    ${S.players.map((p,i)=>`<div class="pl"><input type="text" id="p${i}" value="${esc(p)}" aria-label="Naam speler ${i+1}" maxlength="20" autocomplete="off">${n()>2?`<button data-del="${i}" aria-label="Verwijder ${esc(p)}">×</button>`:''}</div>`).join('')}
+    ${n()<8?'<button data-add style="width:100%">+ Speler toevoegen</button>':''}
+    <div class="lab">Hoeveel rondes?</div>${seg('rounds',[[1,1],[2,2],[3,3],[4,4],[5,5]])}
+    <p class="hint">In elke ronde zingt iedereen één keer na.</p>
+    <div class="lab">Wie geeft de punten?</div>${seg('mode',[['pc','Computer'],['jury','Jury'],['mix','Allebei']])}
+    <details><summary>Meer instellingen</summary>
+      <div class="lab">Hoe lang mag een opname duren?</div>${seg('maxDur',[[3,'3 sec'],[5,'5 sec'],[8,'8 sec']])}
+      <div class="lab">Hoe vaak mag je het voorbeeld horen?</div>${seg('listens',[[0,'Altijd'],[3,'3 keer'],[1,'1 keer']])}
+      <div class="lab">Voorbeeld afspelen</div>${seg('rate',[[1,'Normaal'],[0.8,'Trager']])}
+      <div class="lab">Soort ideeën</div>${seg('cat',[['Makkelijk','Makkelijk'],['Gemiddeld','Gewoon'],['Moeilijk','Moeilijk'],['Liedje','Liedjes']],'w')}
+    </details>
+    <details><summary>Hoe werkt het?</summary>${HOW}</details>`,
+  act:`<button class="pri" data-start>Start het spel${ICON.next}</button>`};
+}
+function endScreen(){
+  const order=S.players.map((_,i)=>i).sort((a,b)=>S.pts[b]-S.pts[a]);
+  const rank=i=>1+S.pts.filter(v=>v>S.pts[i]).length,top=order.filter(i=>rank(i)===1);
+  const pod=[order[1],order[0],order[2]].filter(i=>i!==undefined),hgt={1:150,2:115,3:90};
+  const title=top.length>1?'Gelijkspel: '+top.map(nm).join(' en '):'Winnaar: '+nm(order[0]);
+  return{h:holder('Het spel is gedaan',title,ICON.star),
+  body:`<h2>Uitslag</h2>
+    <div class="podium">${pod.map(i=>`<div style="height:${hgt[rank(i)]||90}px"><small>${rank(i)}</small>${nm(i)}<br>${S.pts[i]}</div>`).join('')}</div>
+    ${standing()}`,
+  act:`<button class="pri" data-start>Nog een spel${ICON.next}</button><div class="links"><button class="link" data-setup>Spelers of regels wijzigen</button></div>`};
+}
+function renderStage(){
+  const v=S.screen==='setup'?setupScreen():S.screen==='end'?endScreen():R[S.step]();
+  const inner=S.screen==='game'?progress():'';
+  $('#stage').innerHTML=`${v.h}<div class="inner">${inner}${v.body}${msg?`<p class="msg">${esc(msg)}</p>`:''}</div>${v.act?`<div class="act">${v.act}</div>`:''}`;
+  refreshPlay();drawAll();
+  if(S.screen==='game'&&S.step==='reveal'&&res&&!animated){
     animated=true;const el=$('#sc');
     if(el){
       if(matchMedia('(prefers-reduced-motion: reduce)').matches)el.textContent=res.total;
-      else{const t0=performance.now(),go=t=>{const p=Math.min(1,(t-t0)/1100);el.textContent=Math.round(res.total*(1-(1-p)**3));if(p<1)requestAnimationFrame(go)};requestAnimationFrame(go)}
+      else{const tot=res.total,t0=performance.now(),step=t=>{if(!el.isConnected)return;const p=Math.min(1,(t-t0)/1100);el.textContent=Math.round(tot*(1-(1-p)**3));if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
     }
   }
 }
-function renderBoard(){
-  const mx=Math.max(1,...S.pts),order=S.players.map((_,i)=>i).sort((a,b)=>S.pts[b]-S.pts[a]);
-  $('#board').innerHTML=`<h3>Scorebord</h3><ol class="board">${order.map((i,r)=>`<li><span>${r+1}</span><b>${nm(i)}</b><span>${S.pts[i]} pt</span><span class="bar"><i style="width:${S.pts[i]/mx*100}%"></i></span></li>`).join('')}</ol>
-  ${S.hist.length?`<ol class="hist" reversed>${S.hist.slice(-6).reverse().map(h=>`<li>${nm(h.c)} na ${nm(h.s)}: ${h.p}</li>`).join('')}</ol>`:'<p class="note" style="margin-top:10px">Nog geen beurten gespeeld.</p>'}
-  ${S.best.some(Boolean)?`<p class="note">Beste beurt: ${nm(S.best.indexOf(Math.max(...S.best)))} met ${Math.max(...S.best)}</p>`:''}`;
+function renderMenu(){
+  const inGame=S.screen==='game';
+  $('#menu').innerHTML=`<div class="inner"><h2>Menu <button data-close>Sluiten</button></h2>
+    ${S.hist.length||inGame?`<div class="lab">Scorebord</div>${standing()}`:''}
+    <div class="grid">
+      ${inGame?'<button class="pri" data-close>Verder spelen</button><button data-setup>Stoppen en opnieuw beginnen</button>':''}
+    </div>
+    <details><summary>Hoe werkt het?</summary>${HOW}</details></div>`;
 }
-function renderSetup(){
-  const opt=(v,l,cur)=>`<option value="${v}" ${String(v)===String(cur)?'selected':''}>${l}</option>`;
-  $('#setup').innerHTML=`<h3>Spelers en regels</h3>
-  ${S.players.map((p,i)=>`<div class="pl"><input type="text" id="p${i}" value="${esc(p)}" aria-label="Naam speler ${i+1}" maxlength="20">${n()>2?`<button data-del="${i}" aria-label="Verwijder ${esc(p)}">×</button>`:''}</div>`).join('')}
-  ${n()<8?'<button data-add>Speler toevoegen</button>':''}
-  <div class="grid2">
-  <div><label for="rounds">Rondes</label><select id="rounds">${[1,2,3,4,5].map(v=>opt(v,v,S.rounds)).join('')}</select></div>
-  <div><label for="maxDur">Max. opname</label><select id="maxDur">${[3,5,8].map(v=>opt(v,v+' seconden',S.maxDur)).join('')}</select></div>
-  <div style="grid-column:1/-1"><label for="mode">Score</label><select id="mode">${opt('mix','Computer + jury',S.mode)}${opt('pc','Alleen computer',S.mode)}${opt('jury','Alleen jury',S.mode)}</select></div>
-  <div style="grid-column:1/-1"><label for="listens">Luisterbeurten</label><select id="listens">${opt(0,'Onbeperkt',S.listens)}${opt(3,'3 keer',S.listens)}${opt(1,'1 keer',S.listens)}</select></div>
-  </div>
-  <p class="note">Spelers toevoegen of verwijderen start een nieuw spel.</p>
-  <div class="row"><button data-new>Nieuw spel starten</button></div>`;
-}
+function clearAudio(){A.orig=A.rev=A.att=A.attRev=null;res=null;animated=false;msg=''}
 function newGame(){
-  stop();Object.assign(S,{round:1,turn:0,step:'rec',plays:0,pts:S.players.map(()=>0),best:S.players.map(()=>0),hist:[],jury:{},over:false});
-  A.orig=A.rev=A.att=A.attRev=null;res=null;msg='';save();render();
+  stop();
+  S.players=S.players.map((p,i)=>p.trim()||'Speler '+(i+1));
+  Object.assign(S,{screen:'game',round:1,turn:0,step:'rec',plays:0,pts:S.players.map(()=>0),best:S.players.map(()=>0),hist:[],jury:{}});
+  clearAudio();save();renderStage();top();
 }
+function toSetup(){stop();if(rec){rec.stream.getTracks().forEach(t=>t.stop());if(rec.mr){rec.mr.onstop=null;if(rec.mr.state!=='inactive')rec.mr.stop()}cancelAnimationFrame(rec.raf);rec=null}S.screen='setup';S.step='rec';clearAudio();save();renderStage();top()}
+function top(){scrollTo({top:0,behavior:'auto'})}
 function go(step){
   stop();msg='';
   if(step==='next'){
     const p=finalScore(),c=copier();
     S.pts[c]+=p;S.best[c]=Math.max(S.best[c],p);S.hist.push({s:singer(),c,p});
     S.turn++;if(S.turn>=n()){S.turn=0;S.round++}
-    if(S.round>S.rounds){S.over=true;S.round=S.rounds;S.turn=n()-1}
-    Object.assign(S,{step:'rec',plays:0,jury:{}});A.orig=A.rev=A.att=A.attRev=null;res=null;animated=false;
+    if(S.round>S.rounds){S.screen='end';S.round=S.rounds;S.turn=n()-1}
+    Object.assign(S,{step:'rec',plays:0,jury:{}});clearAudio();
   }else{S.step=step;if(step==='reveal'){res=null;animated=false}}
-  save();render();
-  $('#stage').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  save();renderStage();top();
 }
+function pickIdea(){const l=IDEAS[S.cat].filter(x=>x!==S.idea);S.idea=l[Math.floor(Math.random()*l.length)];save();renderStage()}
 
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{
-  const t=e.target.closest('button,canvas.wave');if(!t)return;
+  const t=e.target.closest('button');if(!t)return;
   const d=t.dataset;
-  if(t.tagName==='CANVAS'){play(d.key);return}
+  if(t.id==='menuBtn'){renderMenu();$('#menu').showModal();return}
+  if('close' in d){$('#menu').close();return}
   if(d.play){play(d.play);return}
   if(d.rec){toggleRec(d.rec);return}
   if(d.go){go(d.go);return}
-  if(d.star){const[i,s]=d.star.split(':').map(Number);S.jury[i]=S.jury[i]===s?0:s;save();render();return}
-  if(d.cat){S.cat=d.cat;pickIdea();return}
+  if(d.star){const[i,s]=d.star.split(':').map(Number);S.jury[i]=S.jury[i]===s?0:s;save();renderStage();return}
+  if(d.set){const[k,v]=d.set.split(':');S[k]=isNaN(+v)?v:+v;if(k==='cat')pickIdea();else{save();renderStage()}return}
   if('idea' in d){pickIdea();return}
-  if('retry' in d){micBlocked=false;render();return}
-  if('add' in d){S.players.push('Speler '+(n()+1));renderSetup();newGame();return}
-  if(d.del){S.players.splice(+d.del,1);renderSetup();newGame();return}
-  if('new' in d){newGame();return}
+  if('retry' in d){micBlocked=false;renderStage();return}
+  if('add' in d){S.players.push('Speler '+(n()+1));save();renderStage();$('#p'+(n()-1))?.select();return}
+  if(d.del){S.players.splice(+d.del,1);save();renderStage();return}
+  if('start' in d){newGame();return}
+  if('setup' in d){if($('#menu').open)$('#menu').close();toSetup();return}
 });
-function pickIdea(){const l=IDEAS[S.cat].filter(x=>x!==S.idea);S.idea=l[Math.floor(Math.random()*l.length)];save();render()}
 document.addEventListener('input',e=>{
   const t=e.target;
-  if(t.id==='rate'){S.rate=+t.value;$('#rateOut').textContent=Math.round(S.rate*100)+'%';save()}
-  else if(/^p\d+$/.test(t.id)){S.players[+t.id.slice(1)]=t.value.trim()||'Speler '+(+t.id.slice(1)+1);save();render()}
+  if(/^p\d+$/.test(t.id)){S.players[+t.id.slice(1)]=t.value;save()}
 });
 document.addEventListener('change',e=>{
   const t=e.target;
-  if(['rounds','maxDur','listens'].includes(t.id)){S[t.id]=+t.value;save();render()}
-  else if(t.id==='mode'){S.mode=t.value;save();render()}
-  else if(t.dataset.file&&t.files[0]){const f=t.files[0];f.arrayBuffer().then(ab=>{ac();return useAudio(t.dataset.file,ab)})}
+  if(t.dataset.file&&t.files[0]){const f=t.files[0];f.arrayBuffer().then(ab=>{ac();return useAudio(t.dataset.file,ab)})}
 });
-new ResizeObserver(()=>drawAll(playing?0:0)).observe($('#stage'));
+document.addEventListener('focusin',e=>{if(/^p\d+$/.test(e.target.id))e.target.select()});
+const ro=new ResizeObserver(()=>drawAll());ro.observe($('#stage'));
 
 function start(d){
   let stored=null;try{stored=JSON.parse(localStorage.getItem('negniz'))}catch{}
   S=Object.assign(structuredClone(DEF),stored||{},d&&d.players?d:{});
+  if(!S.screen||S.over)S.screen=S.over?'end':'setup';delete S.over;
+  if(!IDEAS[S.cat])S.cat='Gemiddeld';
   while(S.pts.length<n())S.pts.push(0);while(S.best.length<n())S.best.push(0);
   if(S.step!=='rec'){S.step='rec';S.plays=0;S.jury={}}
-  renderSetup();render();
+  renderStage();
 }
 /* ---------- installeren als app ---------- */
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 let deferred=null;
 function showInstall(html){const el=$('#install');if(!el||standalone)return;el.innerHTML=html;el.hidden=false}
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;showInstall('<button class="pri" id="installBtn">Installeer als app</button><span>Dan staat Negniz als icoon op je startscherm.</span>')});
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;showInstall('<span>Zet Negniz als app op je startscherm.</span><button id="installBtn">Installeren</button>')});
 addEventListener('appinstalled',()=>{deferred=null;$('#install').hidden=true});
 document.addEventListener('click',async e=>{if(e.target.closest('#installBtn')&&deferred){deferred.prompt();await deferred.userChoice.catch(()=>{});deferred=null;$('#install').hidden=true}});
 if(/iphone|ipad|ipod/i.test(navigator.userAgent)&&location.protocol==='https:')showInstall('<span><b>Als app installeren:</b> tik in Safari op de deelknop (vierkant met pijl omhoog) en kies <b>Zet op beginscherm</b>.</span>');
